@@ -559,7 +559,23 @@
         <p>Telegram: <a href="https://t.me/Leraaash" target="_blank">@Leraaash</a></p>
       </div>
 
-      
+ <!-- ФОРМА ОБРАТНОЙ СВЯЗИ -->
+      <form id="contactForm" novalidate>
+        <label for="name">Имя</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+        <span class="error" id="emailError"></span>
+
+        <label for="message">Сообщение</label>
+        <textarea id="message" name="message" required></textarea>
+
+        <button type="submit">Отправить</button>
+        <p class="error" id="formSuccess" style="color: #830626;"></p>
+      </form>
+    </div>
+  </section>      
 
   <!-- ФУТЕР -->
   <footer>
@@ -576,6 +592,29 @@
     </div>
   </footer>
 
+<!-- ВАЛИДАЦИЯ ФОРМЫ -->
+  <script>
+    const form = document.getElementById('contactForm');
+    const emailInput = document.getElementById('email');
+    const emailError = document.getElementById('emailError');
+    const formSuccess = document.getElementById('formSuccess');
 
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      emailError.textContent = '';
+      formSuccess.textContent = '';
+
+      // Проверка email: наличие символа @
+      if (emailInput.value.indexOf('@') === -1) {
+        emailError.textContent = 'Введите корректный email (должен содержать @)';
+        return;
+      }
+
+      // Здесь должна быть отправка данных на сервер.
+      formSuccess.textContent = 'Спасибо! Сообщение отправлено.';
+      form.reset();
+    });
+  </script>
+  
 </body>
 </html>
