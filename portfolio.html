@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сайт-визитка — Иванов Иван</title>
+  <style>
+    /* ---------- Общие стили ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth; /* плавная прокрутка к разделам */
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #FCDCDD;
+      color: #2b2b2b;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      color: #830626;
+    }
+
+    a {
+      color: #830626;
+    }
+
+    /* ---------- Шапка и меню ---------- */
+    header {
+      background-color: #830626;
+      color: #FCDCDD;
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      color: #FCDCDD;
+      font-size: 22px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    nav a {
+      color: #FCDCDD;
+      text-decoration: none;
+      font-size: 16px;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+
+    nav a:hover {
+      background-color: #5c0419;
+    }
+
+    /* ---------- Секции ---------- */
+    section {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    section h2 {
+      margin-bottom: 15px;
+      border-bottom: 3px solid #830626;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    section h3 {
+      margin-top: 15px;
+      margin-bottom: 8px;
+    }
+
+    section p {
+      margin-bottom: 10px;
+    }
+
+    section ul {
+      margin: 10px 0 10px 20px;
+    }
+
+    /* ---------- Главная ---------- */
+    #home {
+      text-align: center;
+      padding-top: 60px;
+      padding-bottom: 60px;
+    }
+
+    #home p {
+      max-width: 650px;
+      margin: 15px auto;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #830626;
+      color: #FCDCDD;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .btn:hover {
+      background-color: #5c0419;
+    }
+
+    /* ---------- Обо мне ---------- */
+    .about-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      align-items: flex-start;
+    }
+
+    .about-flex img {
+      width: 220px;
+      max-width: 100%;
+      border-radius: 10px;
+      border: 4px solid #830626;
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .info-card {
+      background-color: #fff;
+      border: 2px solid #830626;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .info-card p {
+      margin-bottom: 6px;
+    }
+
+    /* ---------- Портфолио (карточки) ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background-color: #fff;
+      border: 2px solid #830626;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card svg,
+    .card img {
+      width: 100%;
+      height: 140px;
+      display: block;
+      object-fit: cover;
+      background-color: #fdf3f4;
+    }
+
+    .card .card-body {
+      padding: 15px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      margin-top: 0;
+    }
+
+    .card p {
+      font-size: 14px;
+    }
+
+    /* ---------- Контакты и форма ---------- */
+    .contacts-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .contacts-info {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .contacts-info p {
+      margin-bottom: 10px;
+    }
+
+    .qr {
+      margin-top: 15px;
+    }
+
+    .qr img {
+      width: 120px;
+      height: 120px;
+      border: 2px solid #830626;
+    }
+
+    form {
+      flex: 1;
+      min-width: 250px;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      border: 2px solid #830626;
+    }
+
+    form label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #830626;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+
+    form textarea {
+      height: 100px;
+      resize: vertical;
+    }
+
+    form button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #830626;
+      color: #FCDCDD;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    form button:hover {
+      background-color: #5c0419;
+    }
+
+    .error {
+      color: #830626;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    /* ---------- Футер ---------- */
+    footer {
+      background-color: #830626;
+      color: #FCDCDD;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: #FCDCDD;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .socials {
+      margin: 10px 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .socials a {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .socials svg {
+      width: 20px;
+      height: 20px;
+      fill: #FCDCDD;
+    }
+
+    /* ---------- Адаптивность ---------- */
+    @media (max-width: 700px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      header h1 {
+        font-size: 18px;
+      }
+
+      nav ul {
+        gap: 8px;
+      }
+
+      nav a {
+        font-size: 13px;
+        padding: 4px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА С МЕНЮ -->
+  <header>
+    <h1>Шуканова Валерия Анатольевна</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#program">О программе</a></li>
+        <li><a href="#skills">Навыки</a></li>
+        <li><a href="#achievements">Достижения</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ГЛАВНАЯ -->
+  <section id="home">
+    <h2>Сайт-визитка студента ГУАП</h2>
+    <p>
+      Меня зовут Валерия. Я студент 1 курса ГУАП, направление подготовки
+      09.03.03 «Прикладная информатика», образовательная программа
+      «Прикладной искусственный интеллект и наука о данных». Этот сайт
+      рассказывает обо мне, моих интересах в IT, понимании выбранной
+      программы и профессиональных планах.
+    </p>
+    <a class="btn" href="#contacts">Связаться со мной</a>
+  </section>
+
+  <!-- ОБО МНЕ -->
+  <section id="about">
+    <h2>Краткая информация о себе</h2>
+    <div class="about-flex">
+      <img src="image.png" alt="Моё фото">
+      <div class="about-text">
+        <div class="info-card">
+          <p><strong>ФИО:</strong> Шуканова Валерия Анатольевна</p>
+          <p><strong>Учебная группа:</strong> 4616</p>
+          <p><strong>Направление подготовки:</strong> 09.03.03 «Прикладная информатика»</p>
+          <p><strong>Образовательная программа:</strong> «Прикладной искусственный интеллект и наука о данных»</p>
+          <p><strong>Вуз:</strong> ГУАП (Санкт-Петербургский государственный университет аэрокосмического приборостроения)</p>
+          <p><strong>Курс:</strong> 1</p>
+        </div>
+        <p>
+          Учусь на первом курсе и уже активно применяю навыки программирования
+          на практике. Разрабатываю адаптивные сайты на HTML/CSS и пишу
+          чат-ботов на Python. Мне нравится делать проекты, которые реально
+          помогают людям и бизнесу, и я хочу развиваться в сфере
+          искусственного интеллекта и анализа данных.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- О ПРОГРАММЕ -->
+  <section id="program">
+    <h2>О образовательной программе</h2>
+
+    <h3>Как я понимаю программу «Прикладной искусственный интеллект и наука о данных»</h3>
+    <p>
+      На мой взгляд, эта программа сочетает две тесно связанные области:
+      искусственный интеллект и науку о данных. Цель программы — подготовить
+      специалистов, которые умеют собирать, обрабатывать и анализировать
+      данные, а затем применять методы машинного обучения и ИИ для решения
+      практических задач. Задачи программы включают изучение математики,
+      программирования, статистики, машинного обучения, нейронных сетей и
+      работы с большими данными.
+    </p>
+    <p>
+      Программа открывает широкие возможности: работа в IT-компаниях,
+      аналитических центрах, научных лабораториях, финтехе, медицине и
+      промышленности. Мне наиболее интересны направления, связанные с
+      разработкой ИИ-ассистентов, обработкой естественного языка и
+      применением нейросетей в прикладных задачах. Считаю перспективным
+      сочетание программирования и анализа данных — именно это позволяет
+      создавать продукты, которые приносят реальную пользу.
+    </p>
+
+    <h3>Почему я выбрала эту программу</h3>
+    <p>
+      Я выбрала эту программу, потому что меня давно интересуют искусственный
+      интеллект, анализ данных и программирование. Ещё до поступления я
+      начала изучать Python, HTML и CSS, делала сайты и чат-ботов, проходила
+      курсы по нейронным сетям. Мне хотелось получить системное образование,
+      которое объединит мои увлечения и даст прочную базу для
+      профессионального роста. Перспективы развития ИИ и науки о данных,
+      а также востребованность таких специалистов на рынке повлияли на мой
+      выбор. Программа ГУАП привлекла сочетанием теории и практики,
+      возможностью работать над реальными проектами и участвовать в
+      профильных мероприятиях.
+    </p>
+
+    <h3>Мои профессиональные планы</h3>
+    <p>
+      После окончания университета я хотела бы стать специалистом по данным
+      или разработчиком в сфере искусственного интеллекта. Мне интересно
+      решать задачи, связанные с построением моделей машинного обучения,
+      обработкой и анализом данных, разработкой ИИ-ассистентов и чат-ботов.
+      В ближайшие годы планирую углубить знания в Python, математике и
+      машинном обучении, участвовать в учебных и реальных проектах, пройти
+      стажировку в IT-компании. В перспективе — стать частью команды,
+      которая создаёт полезные и технологичные продукты на основе ИИ.
+    </p>
+  </section>
+
+  <!-- НАВЫКИ И ИНТЕРЕСЫ -->
+  <section id="skills">
+    <h2>Интересы и навыки в сфере IT</h2>
+
+    <h3>Языки программирования и инструменты</h3>
+    <ul>
+      <li>Python — написание чат-ботов, скриптов, работа с нейросетями</li>
+      <li>Pascal — базовые алгоритмы и учебные задачи</li>
+      <li>HTML — семантическая вёрстка страниц</li>
+      <li>CSS — адаптивная вёрстка, Flexbox, Grid</li>
+      <li>Obsidian — ведение базы знаний и заметок по проектам</li>
+      <li>Kaiten — управление задачами и Kanban-доски</li>
+      <li>GitHub — хранение кода, работа с репозиториями</li>
+      <li>GitHub Actions — автоматизация сборки и проверок</li>
+      <li>CI/CD — настройка непрерывной интеграции и доставки</li>
+      <li>Docker — контейнеризация приложений</li>
+      <li>Postman — тестирование и отладка API</li>
+      <li>Нейросети и ИИ-агенты — генерация контента, ассистенты, автоматизация</li>
+    </ul>
+
+    <h3>Проекты и разработки</h3>
+    <ul>
+      <li>Адаптивный сайт-визитка на HTML/CSS с меню, формой обратной связи и проверкой на мобильных устройствах.</li>
+      <li>Чат-бот на Python.</li>
+      <li>Учебные проекты с использованием нейросетей и ИИ-ассистентов.</li>
+    </ul>
+
+    <h3>Участие в IT-мероприятиях до поступления в ГУАП</h3>
+    <ul>
+      <li>Курс «Создание нейронных сетей на Python», 2024 г., «Код будущего» и Финансовый университет при Правительстве РФ.</li>
+      <li>Участие в конференции Saint HighLoad++ (2026 г.).</li>
+    </ul>
+
+    <h3>Интересующие направления и планы развития</h3>
+    <p>
+      Мне особенно интересны машинное обучение, нейронные сети, обработка
+      естественного языка и разработка ИИ-ассистентов. В дальнейшем хочу
+      научиться строить и обучать модели, работать с большими данными,
+      применять ИИ в прикладных задачах. Также планирую развивать навыки
+      командной разработки, участвовать в хакатонах и профильных
+      мероприятиях.
+    </p>
+  </section>
+
+  <!-- ДОСТИЖЕНИЯ -->
+  <section id="achievements">
+    <h2>Индивидуальные достижения и участие в профильных мероприятиях</h2>
+    <ul>
+      <li>
+        <strong>Курс «Создание нейронных сетей на Python»</strong>, 2024 г.,
+        «Код будущего» и Финансовый университет при Правительстве РФ —
+        сертификат о прохождении курса.
+      </li>
+      <li>
+        <strong>Свидетельство о должности служащего</strong> «Консультант в
+        области развития цифровой грамотности населения (цифровой куратор)»,
+        2025 г., автономная некомерческая профессиональная образовательная организация "Хекслет колледж" — документ о квалификации.
+      </li>
+      <li>
+        <strong>Участие в  конференции Saint HighLoad++ </strong>, 2026 г. — сертификат
+        участника.
+      </li>
+      <li>
+        <strong>Аттестат о среднем общем образовании с отличием</strong>,
+        2026 г., ГБОУ СОШ № 582 с углублённым изучнием английского и финского языков Приморского района Санкт-Петербурга.
+      </li>
+      <li>
+        В планах — участие в олимпиадах, конкурсах и хакатонах по
+        программированию и анализу данных, а также в мероприятиях,
+        организованных совместно с IT-индустрией.
+      </li>
+    </ul>
+
+    <h3>Документы и сертификаты</h3>
+    <div class="cards">
+    
+
+      <!-- Курсы -->
+      <div class="card">
+        <img src="hxtm6XOn1ZivIskO_page-0001.jpg" alt="Сертификат о курсе «Создание нейронных сетей на Python»">
+        <div class="card-body">
+          <h3>Курсы</h3>
+          <p>Курс «Создание нейронных сетей на Python», 2024 г., «Код будущего» и Финансовый университет при Правительстве РФ.</p>
+        </div>
+      </div>
+
+      <!-- Сертификат -->
+      <div class="card">
+        <img src="photo_2026-12-03_00-18-29.jpg" alt="Свидетельство цифрового куратора">
+        <div class="card-body">
+          <h3>Сертификат</h3>
+          <p>Свидетельство о должности служащего «Консультант в области развития цифровой грамотности населения (цифровой куратор)», 2025 г.</p>
+        </div>
+      </div>
+
+      <!-- IT-конференция -->
+      <div class="card">
+        <img src="Валерия Шуканова shl_page-0001.jpg" alt="Сертификат участника IT-конференции">
+        <div class="card-body">
+          <h3>IT-конференция</h3>
+          <p>Участие в IT-конференции, 2026 г., сертификат участника.</p>
+        </div>
+      </div>
+
+    </div>
+
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section id="contacts">
+    <h2>Контакты</h2>
+    <div class="contacts-flex">
+      <div class="contacts-info">
+        <p>Телефон: <a href="tel:+79118257250">+7 (911) 825-72-50</a></p>
+        <p>Email: <a href="shukanova.val@gmail.com">shukanova.val@gmail.com</a></p>
+        <p>Telegram: <a href="https://t.me/Leraaash" target="_blank">@Leraaash</a></p>
+      </div>
+
+      <!-- ФОРМА ОБРАТНОЙ СВЯЗИ -->
+      <form id="contactForm" novalidate>
+        <label for="name">Имя</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+        <span class="error" id="emailError"></span>
+
+        <label for="message">Сообщение</label>
+        <textarea id="message" name="message" required></textarea>
+
+        <button type="submit">Отправить</button>
+        <p class="error" id="formSuccess" style="color: #830626;"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ФУТЕР -->
+  <footer>
+    <p>&copy; 2026 Шуканова Валерия Анатолевна. Все права защищены.</p>
+    <div class="socials">
+      <a href="https://t.me/Leraaash" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M9.04 15.5l-.4 5.6c.57 0 .82-.25 1.12-.55l2.7-2.6 5.6 4.1c1.03.57 1.77.27 2.05-.95l3.7-17.4c.34-1.5-.54-2.1-1.53-1.73L1.6 9.9c-1.46.57-1.44 1.4-.25 1.77l5.1 1.6L18.3 6.2c.56-.37 1.07-.17.65.2L9.04 15.5z"/></svg>
+        Telegram
+      </a>
+      <a href="https://vk.ru/id640831125" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 13.5h-1.3c-.5 0-.9-.2-1.3-.6-.9-.8-1.5-1.4-1.9-1.4-.4 0-.6.3-.6.9v1.1c0 .4-.3.6-.9.6-1.4 0-2.9-.8-3.9-2.3C5.5 12 5 10.3 5 9.9c0-.2.1-.4.4-.4h1.3c.3 0 .4.2.5.4.4 1.1 1 2 1.5 2.4.3.2.5.3.7.3.2 0 .3-.1.3-.4V10c-.1-.7-.4-.9-.4-1.2 0-.2.1-.4.4-.4h2c.3 0 .4.2.4.5v2.8c0 .3.1.4.3.4.2 0 .4-.1.7-.4.8-.9 1.4-2.3 1.4-2.3.1-.2.2-.3.5-.3h1.3c.4 0 .5.2.4.5-.1.6-.8 1.8-1.6 2.6-.2.2-.2.3 0 .5.2.2.9.9 1.1 1.2.3.4.2.8-.2.8z"/></svg>
+        VK
+      </a>
+    </div>
+  </footer>
+
+  <!-- ВАЛИДАЦИЯ ФОРМЫ -->
+  <script>
+    const form = document.getElementById('contactForm');
+    const emailInput = document.getElementById('email');
+    const emailError = document.getElementById('emailError');
+    const formSuccess = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      emailError.textContent = '';
+      formSuccess.textContent = '';
+
+      // Проверка email: наличие символа @
+      if (emailInput.value.indexOf('@') === -1) {
+        emailError.textContent = 'Введите корректный email (должен содержать @)';
+        return;
+      }
+
+      // Здесь должна быть отправка данных на сервер.
+      formSuccess.textContent = 'Спасибо! Сообщение отправлено.';
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
